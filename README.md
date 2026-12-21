@@ -1,7 +1,6 @@
 # dotclaude
 
-My personal [Claude Code](https://claude.com/claude-code) skills and
-[status line](#status-line).
+My personal [Claude Code](https://claude.com/claude-code) setup.
 
 ## Skills
 
