@@ -122,3 +122,35 @@ settings.
   and only on Pro, Max and Ultra plans.
 - Usage comes from Claude's last reply in that session. The refresh every 20 seconds
   keeps the reset times current, but doesn't fetch new usage.
+
+## Other tools I use
+
+These aren't part of this repo. Install them separately on a new machine.
+
+| Tool | What it does |
+| --- | --- |
+| [Superpowers](https://github.com/obra/superpowers) | Skills for a full development workflow: planning, TDD, debugging and review |
+| [RTK](https://github.com/rtk-ai/rtk) | Shortens command output before Claude reads it, to save tokens |
+| [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) | `/grill-me` makes Claude question you about a plan until it is clear |
+
+**Superpowers**, inside Claude Code:
+
+```
+/plugin install superpowers@claude-plugins-official
+```
+
+**RTK**, then restart Claude Code:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
+rtk init -g --agent claude
+```
+
+Run `rtk gain` to check it. It should show your token savings; if it doesn't, you may
+have a different tool with the same name.
+
+**grill-me**, which needs the `grilling` skill too:
+
+```sh
+npx skills add mattpocock/skills --global --agent claude-code --skill grill-me --skill grilling
+```
