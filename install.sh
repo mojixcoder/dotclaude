@@ -3,22 +3,27 @@
 #   this repo's skills, grill-me, Superpowers, RTK and the status line.
 # Safe to run again: it updates the skills and the status line, and leaves what is
 # already set up alone.
+# Runs on Linux and macOS, so keep it compatible with Bash 3.2.
 set -uo pipefail
 
 repo="mojixcoder/dotclaude"
 raw="https://raw.githubusercontent.com/$repo/main"
 claude_dir="$HOME/.claude"
 export PATH="$HOME/.local/bin:$PATH" # where RTK installs itself
-failed=()
+failed=""
 
 check_requirements() {
-  local missing=() cmd
+  local missing="" cmd
   for cmd in claude curl jq node npx; do
-    command -v "$cmd" >/dev/null || missing+=("$cmd")
+    command -v "$cmd" >/dev/null || missing="$missing $cmd"
   done
-  if ((${#missing[@]})); then
-    echo "Missing: ${missing[*]}" >&2
-    echo "On Ubuntu: sudo apt install curl jq nodejs npm" >&2
+  if [[ -n "$missing" ]]; then
+    echo "Missing:$missing" >&2
+    if [[ "$(uname -s)" == Darwin ]]; then
+      echo "On macOS: brew install jq node" >&2
+    else
+      echo "On Ubuntu: sudo apt install curl jq nodejs npm" >&2
+    fi
     echo "Claude Code: https://claude.com/claude-code" >&2
     return 1
   fi
@@ -68,7 +73,7 @@ step() { # name, command...
   shift
   printf '\n==> %s\n' "$name"
   # No stdin, so that nothing prompts or swallows this script when it is piped to bash.
-  "$@" </dev/null || failed+=("$name")
+  "$@" </dev/null || failed="$failed  - $name"$'\n'
 }
 
 main() {
@@ -81,8 +86,8 @@ main() {
   step "Status line" install_status_line
 
   echo
-  if ((${#failed[@]})); then
-    printf 'Failed: %s\n' "${failed[@]}" >&2
+  if [[ -n "$failed" ]]; then
+    printf 'Failed:\n%s' "$failed" >&2
     echo "Fix the errors above and run this again." >&2
     exit 1
   fi

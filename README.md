@@ -7,13 +7,16 @@ My personal [Claude Code](https://claude.com/claude-code) setup.
 ## Set up everything
 
 You need Claude Code, `curl`, `jq` and Node.js 22.20 or newer, which includes `npx`.
-On Ubuntu: `sudo apt install curl jq nodejs npm`.
+
+- Ubuntu: `sudo apt install curl jq nodejs npm`
+- macOS: `brew install jq node`
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mojixcoder/dotclaude/main/install.sh | bash
 ```
 
-Then restart Claude Code. This installs, for the current user:
+It is written for Linux and macOS. Restart Claude Code afterwards. This installs, for
+the current user:
 
 | What | Details |
 | --- | --- |
