@@ -9,7 +9,8 @@ My personal [Claude Code](https://claude.com/claude-code) setup.
 You need Claude Code, `curl`, `jq` and Node.js 22.20 or newer, which includes `npx`.
 
 - Ubuntu: `sudo apt install curl jq nodejs npm`
-- macOS: `brew install jq node`
+- macOS: `brew install jq node`. [Homebrew](https://brew.sh) is required, because the
+  script installs RTK with it.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mojixcoder/dotclaude/main/install.sh | bash

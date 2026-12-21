@@ -9,18 +9,21 @@ set -uo pipefail
 repo="mojixcoder/dotclaude"
 raw="https://raw.githubusercontent.com/$repo/main"
 claude_dir="$HOME/.claude"
-export PATH="$HOME/.local/bin:$PATH" # where RTK installs itself
+export PATH="$HOME/.local/bin:$PATH" # where RTK installs itself on Linux
 failed=""
 
+is_macos() { [[ "$(uname -s)" == Darwin ]]; }
+
 check_requirements() {
-  local missing="" cmd
-  for cmd in claude curl jq node npx; do
+  local cmds="claude curl jq node npx" missing="" cmd
+  if is_macos; then cmds="$cmds brew"; fi
+  for cmd in $cmds; do
     command -v "$cmd" >/dev/null || missing="$missing $cmd"
   done
   if [[ -n "$missing" ]]; then
     echo "Missing:$missing" >&2
-    if [[ "$(uname -s)" == Darwin ]]; then
-      echo "On macOS: brew install jq node" >&2
+    if is_macos; then
+      echo "On macOS: brew install jq node (Homebrew: https://brew.sh)" >&2
     else
       echo "On Ubuntu: sudo apt install curl jq nodejs npm" >&2
     fi
@@ -47,7 +50,11 @@ install_superpowers() {
 install_rtk() {
   # "rtk gain" tells it apart from another tool with the same name.
   if ! rtk gain >/dev/null 2>&1; then
-    curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh || return 1
+    if is_macos; then
+      brew install rtk || return 1
+    else
+      curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh || return 1
+    fi
   fi
   rtk init --global --agent claude --auto-patch
 }
