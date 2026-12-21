@@ -1,11 +1,92 @@
 #!/usr/bin/env bash
-# Install every skill in this repo for Claude Code, for the current user.
-set -euo pipefail
+# Set up my whole Claude Code environment for the current user:
+#   this repo's skills, grill-me, Superpowers, RTK and the status line.
+# Safe to run again: it updates the skills and the status line, and leaves what is
+# already set up alone.
+set -uo pipefail
 
-if ! command -v npx >/dev/null; then
-  echo "npx not found: install Node.js 22.20 or newer first (https://nodejs.org)" >&2
-  exit 1
-fi
+repo="mojixcoder/dotclaude"
+raw="https://raw.githubusercontent.com/$repo/main"
+claude_dir="$HOME/.claude"
+export PATH="$HOME/.local/bin:$PATH" # where RTK installs itself
+failed=()
 
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec npx skills add "$repo" --global --agent claude-code --skill '*' --yes
+check_requirements() {
+  local missing=() cmd
+  for cmd in claude curl jq node npx; do
+    command -v "$cmd" >/dev/null || missing+=("$cmd")
+  done
+  if ((${#missing[@]})); then
+    echo "Missing: ${missing[*]}" >&2
+    echo "On Ubuntu: sudo apt install curl jq nodejs npm" >&2
+    echo "Claude Code: https://claude.com/claude-code" >&2
+    return 1
+  fi
+  if ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 20) ? 0 : 1)'; then
+    echo "Node.js 22.20 or newer is needed, found $(node --version)" >&2
+    return 1
+  fi
+}
+
+install_skills() { # source, skill...
+  local source="$1" args=() skill
+  shift
+  for skill in "$@"; do args+=(--skill "$skill"); done
+  npx --yes skills add "$source" --global --agent claude-code "${args[@]}" --yes
+}
+
+install_superpowers() {
+  claude plugin install superpowers@claude-plugins-official
+}
+
+install_rtk() {
+  # "rtk gain" tells it apart from another tool with the same name.
+  if ! rtk gain >/dev/null 2>&1; then
+    curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh || return 1
+  fi
+  rtk init --global --agent claude --auto-patch
+}
+
+install_status_line() {
+  local script="$claude_dir/statusline.sh" settings="$claude_dir/settings.json" current updated
+  mkdir -p "$claude_dir" || return 1
+  curl -fsSL "$raw/statusline/statusline.sh" -o "$script.tmp" || return 1
+  chmod +x "$script.tmp" && mv "$script.tmp" "$script" || return 1
+
+  [[ -s "$settings" ]] || echo '{}' >"$settings"
+  current="$(jq -r '.statusLine.command // ""' "$settings")" || return 1
+  if [[ -n "$current" && "$current" != "~/.claude/statusline.sh" ]]; then
+    echo "Kept your current status line: $current"
+    return
+  fi
+  updated="$(jq '.statusLine = {type: "command", command: "~/.claude/statusline.sh", refreshInterval: 20}' "$settings")" || return 1
+  printf '%s\n' "$updated" >"$settings"
+}
+
+step() { # name, command...
+  local name="$1"
+  shift
+  printf '\n==> %s\n' "$name"
+  # No stdin, so that nothing prompts or swallows this script when it is piped to bash.
+  "$@" </dev/null || failed+=("$name")
+}
+
+main() {
+  check_requirements || exit 1
+
+  step "Skills from $repo" install_skills "$repo" '*'
+  step "grill-me" install_skills mattpocock/skills grill-me grilling
+  step "Superpowers" install_superpowers
+  step "RTK" install_rtk
+  step "Status line" install_status_line
+
+  echo
+  if ((${#failed[@]})); then
+    printf 'Failed: %s\n' "${failed[@]}" >&2
+    echo "Fix the errors above and run this again." >&2
+    exit 1
+  fi
+  echo "All done. Restart Claude Code."
+}
+
+main

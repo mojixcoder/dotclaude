@@ -1,18 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 45" width="931" height="45" role="img" aria-label="Status line showing model, effort, and bars for context, 5h and 7d usage" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
 <rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
-<text x="16.0" y="27" fill="#4ec9d8" font-weight="bold" textLength="67.2" xml:space="preserve">Opus 5.6</text>
-<text x="91.6" y="27" fill="#d4d4d4" textLength="201.6" xml:space="preserve">│ xhigh effort │ context</text>
-<rect x="301.6" y="15" width="16.8" height="14" fill="#3fb950"/>
-<rect x="318.4" y="15" width="67.2" height="14" fill="#4a4f57"/>
-<text x="394.0" y="27" fill="#d4d4d4" textLength="67.2" xml:space="preserve">15% │ 5h</text>
-<rect x="469.6" y="15" width="50.4" height="14" fill="#e3b341"/>
-<rect x="520.0" y="15" width="33.6" height="14" fill="#4a4f57"/>
-<text x="562.0" y="27" fill="#d4d4d4" textLength="25.2" xml:space="preserve">63%</text>
+<text x="16.0" y="27" fill="#4ec9d8" font-weight="bold" textLength="67.2">Opus 5.6</text>
+<text x="91.6" y="27" fill="#d4d4d4" textLength="201.6">│ xhigh effort │ context</text>
+<rect x="301.6" y="15" width="8.40" height="14" fill="#5faf5f"/>
+<rect x="310.0" y="15" width="8.40" height="14" fill="#585858"/>
+<rect x="310.0" y="15" width="4.20" height="14" fill="#5faf5f"/>
+<rect x="318.4" y="15" width="67.20" height="14" fill="#585858"/>
+<text x="394.0" y="27" fill="#d4d4d4" textLength="67.2">15% │ 5h</text>
+<rect x="469.6" y="15" width="50.40" height="14" fill="#d7af5f"/>
+<rect x="520.0" y="15" width="8.40" height="14" fill="#585858"/>
+<rect x="520.0" y="15" width="2.10" height="14" fill="#d7af5f"/>
+<rect x="528.4" y="15" width="25.20" height="14" fill="#585858"/>
+<text x="562.0" y="27" fill="#d4d4d4" textLength="25.2">63%</text>
 <text x="595.6" y="27" font-size="13">🔄</text>
-<text x="620.8" y="27" fill="#d4d4d4" textLength="92.4" xml:space="preserve">2h 11m │ 7d</text>
-<rect x="721.6" y="15" width="75.6" height="14" fill="#f14c4c"/>
-<rect x="797.2" y="15" width="8.4" height="14" fill="#4a4f57"/>
-<text x="814.0" y="27" fill="#d4d4d4" textLength="25.2" xml:space="preserve">91%</text>
+<text x="620.8" y="27" fill="#d4d4d4" textLength="92.4">2h 11m │ 7d</text>
+<rect x="721.6" y="15" width="75.60" height="14" fill="#ff5f5f"/>
+<rect x="797.2" y="15" width="8.40" height="14" fill="#585858"/>
+<rect x="797.2" y="15" width="1.05" height="14" fill="#ff5f5f"/>
+<text x="814.0" y="27" fill="#d4d4d4" textLength="25.2">91%</text>
 <text x="847.6" y="27" font-size="13">🔄</text>
-<text x="872.8" y="27" fill="#d4d4d4" textLength="42.0" xml:space="preserve">2d 4h</text>
+<text x="872.8" y="27" fill="#d4d4d4" textLength="42.0">2d 4h</text>
 </svg>

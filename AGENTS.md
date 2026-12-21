@@ -7,7 +7,8 @@ and `main` is what people install, so only push finished work there.
 
 - `skills/<name>/SKILL.md`: one skill per folder, with supporting files next to it.
 - `statusline/statusline.sh`: the status line script. `preview.svg` shows its output.
-- `install.sh`: installs every skill from a local clone, using `npx skills`.
+- `install.sh`: sets up everything, including tools from other repos. It downloads this
+  repo's files from `main` on GitHub, so unpushed changes aren't installed.
 
 ## Rules
 
@@ -28,6 +29,12 @@ and `main` is what people install, so only push finished work there.
 - Before changing a code example or template in `go-conventions`, try it in a
   temporary Go project outside this repo: it must build, pass its tests and lint
   cleanly.
+
+## Install script
+
+- It must be safe to run twice, work when piped to `bash`, never prompt, and keep the
+  user's existing settings.
+- Test it with `HOME` set to an empty temporary folder, never your real one.
 
 ## Status line
 
