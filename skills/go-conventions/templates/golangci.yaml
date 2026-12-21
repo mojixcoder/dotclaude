@@ -1,0 +1,25 @@
+version: "2"
+
+run:
+  build-tags:
+    - dev
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - misspell
+    - modernize
+    - revive
+  settings:
+    revive:
+      rules:
+        - name: context-as-argument
+        - name: use-any
+        - name: var-naming
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

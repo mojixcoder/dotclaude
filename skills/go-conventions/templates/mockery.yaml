@@ -1,0 +1,13 @@
+dir: internal/mocks
+pkgname: mocks
+filename: "{{.InterfaceName | snakecase}}.go"
+structname: "Mock{{.InterfaceName}}"
+template: testify
+template-data:
+  mock-build-tags: dev
+
+# List every mocked interface explicitly.
+packages:
+  github.com/OWNER/REPO/internal/PACKAGE:
+    interfaces:
+      INTERFACE:
