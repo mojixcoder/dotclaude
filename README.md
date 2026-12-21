@@ -1,13 +1,16 @@
 # dotclaude
 
-My personal [Claude Code](https://claude.com/claude-code) skills.
+My personal [Claude Code](https://claude.com/claude-code) skills and
+[status line](#status-line).
+
+## Skills
 
 | Skill | Purpose |
 | --- | --- |
 | [go-conventions](skills/go-conventions/SKILL.md) | Go conventions, preferred stack and project templates |
 | [git-conventions](skills/git-conventions/SKILL.md) | Commit messages, branches, PR descriptions and version tags |
 
-## Install
+### Install
 
 You need Node.js 22.20 or newer. Skills are installed with the
 [`skills`](https://github.com/vercel-labs/skills) CLI through `npx`.
@@ -34,12 +37,12 @@ Skills go to `~/.claude/skills`. Useful variations:
 
 The CLI sends anonymous usage telemetry. Set `DISABLE_TELEMETRY=1` to turn it off.
 
-## Use
+### Use
 
 Claude loads a skill by itself when the task matches its description. To load one
 yourself, type `/go-conventions`. Start a new session if it doesn't show up.
 
-## Update
+### Update
 
 ```sh
 npx skills update --global --source mojixcoder/dotclaude
@@ -50,13 +53,13 @@ since then, run the install command again.
 
 If you installed from a local clone, run `git pull` and then `./install.sh`.
 
-## Remove
+### Remove
 
 ```sh
 npx skills remove go-conventions git-conventions --global
 ```
 
-## Add a skill
+### Add a skill
 
 Create `skills/<name>/SKILL.md`:
 
@@ -71,3 +74,52 @@ Instructions for Claude.
 
 Put supporting files next to `SKILL.md`, link to them from it, and add the skill to
 the table above.
+
+## Status line
+
+![Status line preview](statusline/preview.svg)
+
+[statusline.sh](statusline/statusline.sh) shows, on one line:
+
+- the model and effort level
+- how full the context window is
+- 5-hour and 7-day usage, and the time until each resets (🔄)
+
+Bars are green, yellow from 50% and red from 80%. In a narrow terminal the bars get
+shorter, then the reset times are hidden.
+
+### Install the status line
+
+1. Install [`jq`](https://jqlang.org) if you don't have it, for example with
+   `sudo apt install jq` or `brew install jq`.
+
+2. Download the script:
+
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/mojixcoder/dotclaude/main/statusline/statusline.sh -o ~/.claude/statusline.sh
+   chmod +x ~/.claude/statusline.sh
+   ```
+
+3. Add this to `~/.claude/settings.json`, next to your existing settings:
+
+   ```json
+   {
+     "statusLine": {
+       "type": "command",
+       "command": "~/.claude/statusline.sh",
+       "refreshInterval": 20
+     }
+   }
+   ```
+
+It appears after your next message. If it doesn't, restart Claude Code.
+
+To update the script, run step 2 again. To turn it off, remove `statusLine` from the
+settings.
+
+### Notes
+
+- `--` means there is no data yet. Usage appears after the first reply in a session,
+  and only on Pro, Max and Ultra plans.
+- Usage comes from Claude's last reply in that session. The refresh every 20 seconds
+  keeps the reset times current, but doesn't fetch new usage.
