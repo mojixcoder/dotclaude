@@ -75,3 +75,19 @@ Tested with `make test` and `make lint`.
 - Use semantic versions with a `v` prefix: `v1.2.3`.
 - A breaking change bumps major, `feat` bumps minor, anything else bumps patch.
 - Tag only commits on the main branch, and never move or reuse a published tag.
+- Always create annotated tags. The message is a bullet list of what changed since the
+  previous tag.
+- Write one bullet per change, in the imperative, starting with a capital and ending
+  with a period. Be specific: name the fields, types, limits and defaults that changed.
+- Read the commits and the diff since the previous tag
+  (`git log <previous-tag>..HEAD`) instead of copying commit titles.
+
+Example:
+
+```sh
+git tag -a v1.3.0 -F - <<'MSG'
+- Publish the `score` field as an integer array instead of floats.
+- Clamp scores to 0-100 and round to the nearest integer, with halves rounded up.
+- Read the request timeout from `HTTP_TIMEOUT`, which defaults to 5s.
+MSG
+```
